@@ -1,0 +1,225 @@
+/* Page Checkpoint Extension - Content Script Styles */
+
+.page-checkpoint-indicator {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: #37352f;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 10000;
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  max-width: 260px;
+}
+
+.page-checkpoint-indicator.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.page-checkpoint-indicator.hide {
+  opacity: 0;
+  transform: translateX(100px);
+}
+
+.page-checkpoint-indicator .icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.page-checkpoint-indicator .message {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.page-checkpoint-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(55, 53, 47, 0.1);
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.page-checkpoint-progress-bar.show {
+  opacity: 1;
+}
+
+.page-checkpoint-progress-fill {
+  height: 100%;
+  background: #2eaadc;
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+.page-checkpoint-scroll-marker {
+  position: absolute;
+  right: 0;
+  width: 3px;
+  background: rgba(46, 170, 220, 0.6);
+  border-radius: 1.5px;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.page-checkpoint-scroll-marker.show {
+  opacity: 1;
+}
+
+.page-checkpoint-floating-button {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  background: #37352f;
+  border: none;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 10001;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-checkpoint-floating-button.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.page-checkpoint-floating-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.page-checkpoint-floating-button:active {
+  transform: scale(0.95);
+}
+
+/* Smooth scroll enhancement */
+html.page-checkpoint-smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Reading progress indicator */
+.page-checkpoint-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #2eaadc;
+  z-index: 9999;
+  transition: width 0.1s ease;
+}
+
+/* Checkpoint saved animation */
+@keyframes checkpointSaved {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.page-checkpoint-indicator.saved {
+  animation: checkpointSaved 0.4s ease;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .page-checkpoint-indicator {
+    background: #e6e6e5;
+    color: #2f3437;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .page-checkpoint-progress-bar {
+    background: rgba(230, 230, 229, 0.1);
+  }
+  
+  .page-checkpoint-progress-fill {
+    background: #2eaadc;
+  }
+  
+  .page-checkpoint-floating-button {
+    background: #e6e6e5;
+    color: #2f3437;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .page-checkpoint-floating-button:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  
+  .page-checkpoint-scroll-marker {
+    background: rgba(46, 170, 220, 0.8);
+  }
+  
+  .page-checkpoint-reading-progress {
+    background: #2eaadc;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .page-checkpoint-indicator {
+    top: 12px;
+    right: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    max-width: 220px;
+  }
+  
+  .page-checkpoint-floating-button {
+    bottom: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .page-checkpoint-indicator,
+  .page-checkpoint-floating-button,
+  .page-checkpoint-progress-fill,
+  .page-checkpoint-scroll-marker {
+    transition: none;
+  }
+  
+  .page-checkpoint-indicator.saved {
+    animation: none;
+  }
+  
+  html.page-checkpoint-smooth-scroll {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Checkpoint Test Page</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #1e293b;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            color: #475569;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #f59e0b;
+            margin: 20px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Page Checkpoint Extension Test</h1>
+        <p>This is a test page to demonstrate the Page Checkpoint extension functionality.</p>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <h2>Section 1: Introduction</h2>
+            <p>Welcome to the Page Checkpoint extension test page. This extension allows you to save your reading position on any webpage and return to it later. This is particularly useful for long articles, documentation, or any content where you might need to pause and continue reading later.</p>
+            
+            <p>The extension has been completely rebuilt from scratch to address several issues in the original implementation:</p>
+            
+            <ul>
+                <li>Removed blocking synchronous code that could freeze the extension</li>
+                <li>Added proper error handling for all chrome API calls</li>
+                <li>Enhanced functionality beyond just scroll position</li>
+                <li>Added visual feedback and indicators</li>
+                <li>Implemented better storage management</li>
+                <li>Added comprehensive checkpoint management features</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Section 2: Key Features</h2>
+            <p>The new Page Checkpoint extension includes several enhanced features:</p>
+            
+            <div class="highlight">
+                <strong>Visual Feedback:</strong> When you return to a saved checkpoint, you'll see a visual indicator showing that your position has been restored.
+            </div>
+            
+            <p>The extension now uses local storage instead of sync storage for better performance and larger storage capacity. It also includes a background service worker for better data management and cross-tab communication.</p>
+            
+            <p>The popup interface has been completely redesigned with a modern, clean look that shows your current page status, allows you to manage checkpoints, and provides easy access to all saved checkpoints across different websites.</p>
+        </div>
+
+        <div class="section">
+            <h2>Section 3: How to Use</h2>
+            <p>Using the Page Checkpoint extension is simple:</p>
+            
+            <ol>
+                <li>Navigate to any webpage you want to bookmark your reading position</li>
+                <li>Scroll to the position where you want to save your checkpoint</li>
+                <li>Click the Page Checkpoint extension icon in your browser toolbar</li>
+                <li>Click "Save Checkpoint" to save your current position</li>
+                <li>When you return to the page later, the extension will automatically restore your position</li>
+                <li>You can also manually navigate to your saved checkpoint using the "Go To" button</li>
+            </ol>
+            
+            <p>The extension also provides a list of all your saved checkpoints, allowing you to quickly jump between different pages and manage your saved positions.</p>
+        </div>
+
+        <div class="section">
+            <h2>Section 4: Advanced Features</h2>
+            <p>The extension includes several advanced features for power users:</p>
+            
+            <p><strong>Reading Progress Indicator:</strong> A subtle progress bar at the top of the page shows your reading progress through the document.</p>
+            
+            <p><strong>Smart Restoration:</strong> The extension waits for the page to fully load and stabilize before restoring your position, ensuring accurate positioning even on dynamic websites.</p>
+            
+            <p><strong>Checkpoint Management:</strong> View, organize, and delete your saved checkpoints directly from the extension popup.</p>
+            
+            <p><strong>Cross-Tab Synchronization:</strong> Your checkpoints are synchronized across all browser tabs and windows.</p>
+        </div>
+
+        <div class="section">
+            <h2>Section 5: Technical Implementation</h2>
+            <p>The extension is built using modern Chrome Extension Manifest V3 standards with the following architecture:</p>
+            
+            <ul>
+                <li><strong>Background Service Worker:</strong> Handles data management, storage operations, and cross-tab communication</li>
+                <li><strong>Content Script:</strong> Manages page interactions, visual feedback, and scroll position detection</li>
+                <li><strong>Popup Interface:</strong> Provides user interface for checkpoint management and settings</li>
+                <li><strong>Local Storage:</strong> Efficient storage system for checkpoint data with automatic cleanup</li>
+            </ul>
+            
+            <p>All code uses modern async/await patterns for better error handling and performance. The extension is designed to be lightweight and non-intrusive while providing powerful functionality.</p>
+        </div>
+
+        <div class="section">
+            <h2>Section 6: Testing Instructions</h2>
+            <p>To test the Page Checkpoint extension on this page:</p>
+            
+            <div class="highlight">
+                <strong>Test Steps:</strong>
+                <ol>
+                    <li>Scroll down to this section (Section 6)</li>
+                    <li>Click the Page Checkpoint extension icon</li>
+                    <li>Click "Save Checkpoint" to save your position</li>
+                    <li>Scroll to the top of the page</li>
+                    <li>Refresh the page (Ctrl+R or Cmd+R)</li>
+                    <li>The page should automatically scroll back to this section</li>
+                    <li>You should see a visual indicator confirming the restoration</li>
+                </ol>
+            </div>
+            
+            <p>You can also test the manual navigation by clicking the extension icon and using the "Go To" button to return to your saved checkpoint.</p>
+        </div>
+
+        <div class="section">
+            <h2>Section 7: Additional Content</h2>
+            <p>This section provides additional content to make the page longer for better testing of the scroll functionality.</p>
+            
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            
+            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+        </div>
+
+        <div class="section">
+            <h2>Section 8: Final Testing</h2>
+            <p>This is the final section of the test page. If you've scrolled this far, you can test saving a checkpoint here and then navigating back to it.</p>
+            
+            <p>The Page Checkpoint extension should work seamlessly across different types of content and page layouts. It's designed to be robust and reliable for everyday use.</p>
+            
+            <p>Thank you for testing the Page Checkpoint extension! If you encounter any issues or have suggestions for improvements, the extension is designed with extensibility in mind.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Page Checkpoint Extension v2.0.0 - Test Page</p>
+        <p>Scroll up and down to test the checkpoint functionality!</p>
+    </div>
+</body>
+</html>
